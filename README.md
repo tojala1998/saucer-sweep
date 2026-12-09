@@ -1,13 +1,34 @@
-# Saucer Sweep: refresh-rate motion test for the Tab 3 (SM-T217S)
+# Saucer Sweep: native refresh-rate motion test for Android
 
-A native Android app inspired by [TestUFO](https://www.testufo.com) from Blur Busters, the browser motion tests that popularized judging refresh rate and motion clarity by eye. Saucer Sweep is an independent project with its own code, art and name, and is not affiliated with or endorsed by Blur Busters. It's built for the Galaxy Tab 3 7.0 on LineageOS 14.1 (API 25), where the custom kernel changes the panel rate underneath Android.
+A native Android app inspired by [TestUFO](https://www.testufo.com) from Blur Busters, the browser motion tests that popularized judging refresh rate and motion clarity by eye. Saucer Sweep is an independent project with its own code, art and name, and is not affiliated with or endorsed by Blur Busters.
 
-- **APK:** `SaucerSweep-Tab3.apk` (package `org.galaxycodex.saucersweep`, about 25 KB)
-- **Build:** `pwsh -NoProfile -File build.ps1`. It uses the same toolchain as tab3-bookshelf and tab3-display-lab (`..\pipepipe-tab3` SDK and JDK, no Gradle). The debug key is `saucersweep-debug.keystore`.
-- **Source:** `src\` (`MainActivity`, `MotionView`, `FrameStats`), `res\`, `AndroidManifest.xml`
+It was built for a Galaxy Tab 3 7.0 (SM-T217S, LineageOS 14.1, API 25), where a custom kernel changes the panel rate underneath Android, but it should work on any Android device with the caveats below.
+
+## Compatibility
+- **Needs Android 7.1 or newer (API 25).** That covers nearly every device from the last several years, phones included.
+- **It measures the real rate on any screen.** It times the display's own refresh signals instead of trusting what Android reports, so 90, 120 and 144 Hz screens should read correctly.
+- **Adaptive-refresh phones (LTPO, variable 1-120 Hz):** an app built for an old Android version may not be given the top rate, depending on the phone's refresh-rate setting. The reading is still correct for the rate the screen actually runs at, but this hasn't been tested.
+- **Change Hz...** only works if the Galaxy Tab 3 companion app (`org.galaxycodex.displaylab`) is installed. On other devices the button does nothing.
+- Landscape only. Newer phones may show a notice that the app was built for an older Android version; it still installs and runs.
+- **Tested on:** Galaxy Tab 3 7.0 only (60 and 75 Hz).
+
+## Build
+There is no prebuilt APK in this repo. Two ways to build it:
+
+**Android Studio (any OS):** create an empty project with package `org.galaxycodex.saucersweep` and minSdk 25, then copy in `src/` (Java sources), `res/` and `AndroidManifest.xml`. It has no dependencies, so no Gradle changes are needed.
+
+**Command line (Windows, no Gradle):** `build.ps1` runs `javac`, `d8`, `aapt2`, `zipalign` and `apksigner` directly. It expects the Android SDK build-tools and a JDK in a folder next to this one:
+```
+..\pipepipe-tab3ndroid-sdkuild-tools.0.0
+..\pipepipe-tab3ndroid-sdk\platformsndroid-37.0ndroid.jar
+..\pipepipe-tab3\jdk\jdk-25.0.5.1+2
+```
+Edit the paths at the top of `build.ps1` to point at your own SDK and JDK (PowerShell 7.3 or newer), then run `pwsh -NoProfile -File build.ps1`. It creates a throwaway debug key the first time and writes `SaucerSweep-Tab3.apk`.
+
+**Source:** `src/` (`MainActivity`, `MotionView`, `FrameStats`), `res/`, `AndroidManifest.xml`. Package `org.galaxycodex.saucersweep`.
 
 ## How it measures
-Android always reports 60 Hz here, so the app ignores `Display.getRefreshRate()` and measures from Choreographer vsync timestamps.
+Android reported a flat 60 Hz on the Tab 3 even when the panel ran faster, so the app ignores `Display.getRefreshRate()` and measures from Choreographer vsync timestamps.
 - **Live Hz:** total time divided by vsyncs over the last 120 frames, ignoring stalls.
 - **avg Hz:** the long-run average since the last reset, which is good to a few thousandths of a Hz after about 10 s.
 - **Jitter** is the standard deviation of single-frame intervals. **worst** is the longest gap in the window.
@@ -26,7 +47,7 @@ Android always reports 60 Hz here, so the app ignores `Display.getRefreshRate()`
 
 ## adb
 ```
-adb install -r SaucerSweep-Tab3.apk
+adb install -r SaucerSweep-Tab3.apk   # after building it
 adb shell am start -n org.galaxycodex.saucersweep/.MainActivity --es mode lanes --es lanes fixed --ei speed 960 --ez grid true
 adb shell am start -n org.galaxycodex.saucersweep/.MainActivity --es mode check
 adb logcat -s SaucerSweep
