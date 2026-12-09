@@ -1,6 +1,6 @@
 # Saucer Sweep: refresh-rate motion test for the Tab 3 (SM-T217S)
 
-A native Android app in the spirit of the browser UFO motion test, with original art and name. It's built for the Galaxy Tab 3 7.0 on LineageOS 14.1 (API 25), where the custom kernel changes the panel rate underneath Android.
+A native Android app inspired by [TestUFO](https://www.testufo.com) from Blur Busters, the browser motion tests that popularized judging refresh rate and motion clarity by eye. Saucer Sweep is an independent project with its own code, art and name, and is not affiliated with or endorsed by Blur Busters. It's built for the Galaxy Tab 3 7.0 on LineageOS 14.1 (API 25), where the custom kernel changes the panel rate underneath Android.
 
 - **APK:** `SaucerSweep-Tab3.apk` (package `org.galaxycodex.saucersweep`, about 25 KB)
 - **Build:** `pwsh -NoProfile -File build.ps1`. It uses the same toolchain as tab3-bookshelf and tab3-display-lab (`..\pipepipe-tab3` SDK and JDK, no Gradle). The debug key is `saucersweep-debug.keystore`.
