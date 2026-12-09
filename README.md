@@ -33,3 +33,7 @@ adb logcat -s SaucerSweep
 adb uninstall org.galaxycodex.saucersweep
 ```
 Every 2 s, logcat prints a line like `hz=119.98 avg_hz=119.9790 period_ms=… sd_ms=… drops_total=… work_ms=… android_hz=60.0 …`.
+
+## License
+
+[MIT](LICENSE). Use it, change it, share it.
