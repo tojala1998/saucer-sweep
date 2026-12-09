@@ -19,8 +19,8 @@ There is no prebuilt APK in this repo. Two ways to build it:
 
 **Command line (Windows, no Gradle):** `build.ps1` runs `javac`, `d8`, `aapt2`, `zipalign` and `apksigner` directly. It expects the Android SDK build-tools and a JDK in a folder next to this one:
 ```
-..\pipepipe-tab3ndroid-sdkuild-tools.0.0
-..\pipepipe-tab3ndroid-sdk\platformsndroid-37.0ndroid.jar
+..\pipepipe-tab3\android-sdk\build-tools\36.0.0
+..\pipepipe-tab3\android-sdk\platforms\android-37.0\android.jar
 ..\pipepipe-tab3\jdk\jdk-25.0.5.1+2
 ```
 Edit the paths at the top of `build.ps1` to point at your own SDK and JDK (PowerShell 7.3 or newer), then run `pwsh -NoProfile -File build.ps1`. It creates a throwaway debug key the first time and writes `SaucerSweep-Tab3.apk`.
